@@ -109,9 +109,11 @@ function startCounter() {
 
     if (counterStarted) return;
 
-    const statsSection = document.querySelector(".stats");
+ const statsSection = document.querySelector(".stats");
 
-    const sectionTop = statsSection.getBoundingClientRect().top;
+if (!statsSection) return;
+
+const sectionTop = statsSection.getBoundingClientRect().top;
 
     if (sectionTop < window.innerHeight - 100) {
 
@@ -140,8 +142,6 @@ function startCounter() {
                 }
 
             };
-
-            updateCounter();
 
         });
 
@@ -199,22 +199,21 @@ const navbar = document.querySelector(".navbar");
 // ===============================
 // Mobile Menu
 // ===============================
-menuToggle.addEventListener("click", () => {
+if (menuToggle && navbar) {
 
-    navbar.classList.toggle("active");
+    menuToggle.addEventListener("click", () => {
 
-    menuToggle.classList.toggle("active");
+        navbar.classList.toggle("active");
+        menuToggle.classList.toggle("active");
 
-});
+    });
 
-
-const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll(".navbar a");
-
+}
 
 /*==========================
 ACTIVE NAVBAR
 ==========================*/
+
 function activeNav() {
 
     let current = "";
@@ -282,8 +281,21 @@ window.addEventListener("scroll", () => {
     toggleScrollTop();
     startCounter();
     updateProgressBar();
-    updateHeader();
     activeNav();
     animateSkills();
 
+    const header = document.querySelector("header");
+
+    if (header) {
+        header.classList.toggle("scrolled", window.scrollY > 80);
+    }
+
 });
+
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".navbar a");
+
+const skillSection = document.querySelector(".skills");
+const skillBars = document.querySelectorAll(".progress-bar");
+
+let skillsAnimated = false;
